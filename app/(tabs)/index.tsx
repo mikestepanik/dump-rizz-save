@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import { colors, radius, spacing, typography } from '@/constants/theme';
+import { colors, radius, spacing, typography, shadow } from '@/constants/theme';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Toggle } from '@/components/Toggle';
 import { SearchInput } from '@/components/SearchInput';
@@ -238,7 +238,7 @@ export default function TradeCalculatorScreen() {
             onPress={clearAll}
             style={({ pressed }) => [styles.btn, styles.btnGhost, pressed && styles.btnPressed]}
           >
-            <Ionicons name="trash-outline" size={16} color={colors.textSecondary} />
+            <Ionicons name="trash-outline" size={14} color={colors.textSecondary} />
             <Text style={styles.btnGhostText}>Clear</Text>
           </Pressable>
           <Pressable
@@ -251,7 +251,7 @@ export default function TradeCalculatorScreen() {
               pressed && styles.btnPressed,
             ]}
           >
-            <Ionicons name="link-outline" size={16} color={colors.bg} />
+            <Ionicons name="link-outline" size={14} color={colors.textOnAccent} />
             <Text style={styles.btnPrimaryText}>Copy Trade URL</Text>
           </Pressable>
         </View>
@@ -329,7 +329,7 @@ function TeamPanel({
       <View style={{ marginTop: spacing.lg }}>
         {assets.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="person-add-outline" size={20} color={colors.textMuted} />
+            <Ionicons name="person-add-outline" size={18} color={colors.textMuted} />
             <Text style={styles.emptyText}>Add players or picks to {label}</Text>
           </View>
         ) : (
@@ -388,32 +388,37 @@ const styles = StyleSheet.create({
   },
   panel: {
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.border,
     padding: spacing.lg,
+    ...shadow.card,
   },
   panelHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: spacing.lg,
+    paddingBottom: spacing.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
   panelLabel: {
     color: colors.textPrimary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.bold,
-    letterSpacing: 0.5,
+    fontSize: typography.size.base,
+    fontFamily: typography.family.heavy,
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
   },
   panelTotal: {
-    color: colors.textInverse,
-    fontSize: typography.size.lg,
-    fontWeight: typography.weight.heavy,
+    color: colors.accent,
+    fontSize: typography.size.h3,
+    fontFamily: typography.family.heavy,
   },
   suggestions: {
     marginTop: spacing.base,
     backgroundColor: colors.surfaceElevated,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
@@ -430,19 +435,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceMuted,
   },
   suggestionName: {
-    color: colors.textSecondary,
-    fontSize: typography.size.base,
-    fontWeight: typography.weight.semibold,
+    color: colors.textPrimary,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.semibold,
   },
   suggestionMeta: {
     color: colors.textTertiary,
-    fontSize: typography.size.xs,
-    marginTop: 2,
+    fontSize: typography.size.sm,
+    fontFamily: typography.family.regular,
+    marginTop: 1,
+    letterSpacing: 0.2,
   },
   suggestionValue: {
-    color: colors.textPrimary,
-    fontSize: typography.size.base,
-    fontWeight: typography.weight.bold,
+    color: colors.accent,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.bold,
   },
   emptyState: {
     flexDirection: 'row',
@@ -450,14 +457,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: spacing['3xl'],
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: colors.border,
   },
   emptyText: {
     color: colors.textMuted,
-    fontSize: typography.size.sm,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.regular,
   },
   versus: {
     flexDirection: 'row',
@@ -470,27 +478,29 @@ const styles = StyleSheet.create({
     backgroundColor: colors.border,
   },
   versusText: {
-    color: colors.textInverse,
-    fontWeight: typography.weight.heavy,
-    fontSize: typography.size.sm,
-    letterSpacing: 1,
+    color: colors.accent,
+    fontFamily: typography.family.heavy,
+    fontSize: typography.size.md,
+    letterSpacing: 1.2,
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.border,
     padding: spacing.lg,
     gap: spacing.lg,
+    ...shadow.card,
   },
   cardTitle: {
     color: colors.textPrimary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.bold,
+    fontSize: typography.size.base,
+    fontFamily: typography.family.heavy,
     letterSpacing: 0.4,
+    textTransform: 'uppercase',
   },
   factsTable: {
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: colors.border,
@@ -505,21 +515,22 @@ const styles = StyleSheet.create({
   factsLabel: {
     flex: 1.4,
     color: colors.textTertiary,
-    fontSize: typography.size.sm,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.regular,
   },
   factsCell: {
     flex: 1,
     textAlign: 'right',
-    color: colors.textSecondary,
-    fontSize: typography.size.sm,
-    fontWeight: typography.weight.semibold,
+    color: colors.textPrimary,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.bold,
   },
   factsHeader: {
     color: colors.textMuted,
-    fontWeight: typography.weight.bold,
+    fontFamily: typography.family.heavy,
     textTransform: 'uppercase',
     fontSize: typography.size.xs,
-    letterSpacing: 0.6,
+    letterSpacing: 0.8,
   },
   actions: {
     flexDirection: 'row',
@@ -531,8 +542,8 @@ const styles = StyleSheet.create({
     gap: spacing.base,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: spacing.lg,
-    borderRadius: radius.md,
+    paddingVertical: spacing.xl,
+    borderRadius: radius.sm,
   },
   btnGhost: {
     backgroundColor: colors.surface,
@@ -541,16 +552,16 @@ const styles = StyleSheet.create({
   },
   btnGhostText: {
     color: colors.textSecondary,
-    fontSize: typography.size.base,
-    fontWeight: typography.weight.semibold,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.semibold,
   },
   btnPrimary: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.accent,
   },
   btnPrimaryText: {
-    color: colors.bg,
-    fontSize: typography.size.base,
-    fontWeight: typography.weight.bold,
+    color: colors.textOnAccent,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.bold,
   },
   btnDisabled: {
     opacity: 0.4,

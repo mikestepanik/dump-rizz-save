@@ -7,7 +7,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.textPrimary,
+        tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
           backgroundColor: colors.bg,
@@ -16,8 +16,8 @@ export default function TabsLayout() {
         },
         tabBarLabelStyle: {
           fontSize: typography.size.xs,
-          fontWeight: typography.weight.semibold,
-          letterSpacing: 0.3,
+          fontFamily: typography.family.bold,
+          letterSpacing: 0.6,
         },
       }}
     >

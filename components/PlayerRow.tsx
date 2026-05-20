@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, spacing, typography } from '@/constants/theme';
+import { colors, radius, spacing, typography, shadow } from '@/constants/theme';
 import { PositionBadge } from './PositionBadge';
 import { TrendArrow } from './TrendArrow';
 import type { Player } from '@/data/players';
@@ -53,7 +53,7 @@ export function PlayerRow({ asset, rank, onRemove, onPress, compact }: Props) {
 
       <View style={styles.valueCol}>
         <Text style={styles.value}>{value.toLocaleString()}</Text>
-        {isPlayer && <TrendArrow trend={asset.data.trend} size={typography.size.sm} />}
+        {isPlayer && <TrendArrow trend={asset.data.trend} size={typography.size.md} />}
       </View>
 
       {onRemove && (
@@ -63,7 +63,7 @@ export function PlayerRow({ asset, rank, onRemove, onPress, compact }: Props) {
           style={({ pressed }) => [styles.removeBtn, pressed && { opacity: 0.6 }]}
           accessibilityLabel="Remove from trade"
         >
-          <Ionicons name="close-circle" size={22} color={colors.danger} />
+          <Ionicons name="close-circle" size={20} color={colors.danger} />
         </Pressable>
       )}
     </Pressable>
@@ -77,22 +77,23 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.lg,
     paddingHorizontal: spacing.xl,
     backgroundColor: colors.surface,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.border,
-    marginBottom: spacing.base,
+    marginBottom: spacing.md,
+    ...shadow.card,
   },
   rowPressed: {
     backgroundColor: colors.surfaceElevated,
   },
   rankCol: {
-    width: 32,
+    width: 28,
     alignItems: 'center',
   },
   rankText: {
     color: colors.textTertiary,
-    fontSize: typography.size.sm,
-    fontWeight: typography.weight.semibold,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.bold,
   },
   badgeCol: {
     marginRight: spacing.lg,
@@ -102,14 +103,16 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    color: colors.textSecondary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.semibold,
+    color: colors.textPrimary,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.semibold,
   },
   meta: {
     color: colors.textTertiary,
-    fontSize: typography.size.xs,
-    marginTop: 2,
+    fontSize: typography.size.sm,
+    fontFamily: typography.family.regular,
+    marginTop: 1,
+    letterSpacing: 0.2,
   },
   valueCol: {
     alignItems: 'flex-end',
@@ -118,9 +121,9 @@ const styles = StyleSheet.create({
     marginLeft: spacing.base,
   },
   value: {
-    color: colors.textPrimary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.bold,
+    color: colors.accent,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.bold,
   },
   removeBtn: {
     marginLeft: spacing.base,

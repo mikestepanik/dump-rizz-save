@@ -112,24 +112,24 @@ const styles = StyleSheet.create({
   },
   filterChip: {
     paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.xl,
     borderRadius: radius.pill,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
   },
   filterChipActive: {
-    backgroundColor: colors.textPrimary,
-    borderColor: colors.textPrimary,
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   filterText: {
     color: colors.textTertiary,
-    fontSize: typography.size.xs,
-    fontWeight: typography.weight.bold,
-    letterSpacing: 0.5,
+    fontSize: typography.size.md,
+    fontFamily: typography.family.bold,
+    letterSpacing: 0.6,
   },
   filterTextActive: {
-    color: colors.bg,
+    color: colors.textOnAccent,
   },
   list: {
     paddingHorizontal: spacing.xl,
@@ -141,6 +141,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     color: colors.textMuted,
-    fontSize: typography.size.sm,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.regular,
   },
 });

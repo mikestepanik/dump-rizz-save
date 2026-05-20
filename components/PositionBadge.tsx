@@ -10,8 +10,8 @@ type Props = {
 export function PositionBadge({ position, size = 'md' }: Props) {
   const bg = positionColor(position);
   const padH = size === 'sm' ? spacing.s : spacing.md;
-  const padV = size === 'sm' ? 2 : spacing.xs;
-  const fontSize = size === 'sm' ? typography.size.xs : typography.size.sm;
+  const padV = size === 'sm' ? 1 : 2;
+  const fontSize = size === 'sm' ? typography.size.xs : typography.size.md;
   return (
     <View
       style={[
@@ -26,12 +26,12 @@ export function PositionBadge({ position, size = 'md' }: Props) {
 
 const styles = StyleSheet.create({
   badge: {
-    borderRadius: radius.sm,
+    borderRadius: radius.xs,
     alignSelf: 'flex-start',
   },
   text: {
-    color: '#ffffff',
-    fontWeight: typography.weight.bold,
-    letterSpacing: 0.4,
+    color: colors.textInverse,
+    fontFamily: typography.family.heavy,
+    letterSpacing: 0.5,
   },
 });

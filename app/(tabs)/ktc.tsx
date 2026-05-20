@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, spacing, typography } from '@/constants/theme';
+import { colors, radius, spacing, typography, shadow } from '@/constants/theme';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { PositionBadge } from '@/components/PositionBadge';
 import { TrendArrow } from '@/components/TrendArrow';
@@ -25,9 +25,7 @@ const actionColor = (a: Action): string => {
 
 export default function KeepTradeCutScreen() {
   const [roundIdx, setRoundIdx] = useState(0);
-  // selections[playerId] = Action
   const [selections, setSelections] = useState<Record<string, Action>>({});
-  // history of submitted rounds
   const [submitted, setSubmitted] = useState<number>(0);
   const [skipped, setSkipped] = useState<number>(0);
 
@@ -39,8 +37,6 @@ export default function KeepTradeCutScreen() {
   const selectAction = (playerId: string, action: Action) => {
     setSelections((prev) => {
       const next: Record<string, Action> = {};
-      // Enforce mutual exclusivity within this round:
-      // Only one player gets each action. If another already has that action, swap.
       for (const p of roundPlayers) {
         if (p.id === playerId) {
           next[p.id] = action;
@@ -85,11 +81,11 @@ export default function KeepTradeCutScreen() {
         right={
           <View style={styles.statsRow}>
             <View style={styles.statChip}>
-              <Ionicons name="checkmark-circle" size={14} color={colors.success} />
+              <Ionicons name="checkmark-circle" size={12} color={colors.success} />
               <Text style={styles.statText}>{submitted}</Text>
             </View>
             <View style={styles.statChip}>
-              <Ionicons name="play-skip-forward-outline" size={14} color={colors.textTertiary} />
+              <Ionicons name="play-skip-forward-outline" size={12} color={colors.textTertiary} />
               <Text style={styles.statText}>{skipped}</Text>
             </View>
           </View>
@@ -117,7 +113,7 @@ export default function KeepTradeCutScreen() {
                 </View>
                 <View style={styles.valueCol}>
                   <Text style={styles.value}>{p.value.toLocaleString()}</Text>
-                  <TrendArrow trend={p.trend} size={typography.size.sm} />
+                  <TrendArrow trend={p.trend} size={typography.size.md} />
                 </View>
               </View>
 
@@ -138,7 +134,7 @@ export default function KeepTradeCutScreen() {
                       <Text
                         style={[
                           styles.actionText,
-                          { color: active ? colors.bg : c },
+                          { color: active ? colors.textInverse : c },
                         ]}
                       >
                         {a}
@@ -156,7 +152,7 @@ export default function KeepTradeCutScreen() {
             onPress={handleSkip}
             style={({ pressed }) => [styles.btn, styles.btnGhost, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="play-skip-forward-outline" size={16} color={colors.textSecondary} />
+            <Ionicons name="play-skip-forward-outline" size={14} color={colors.textSecondary} />
             <Text style={styles.btnGhostText}>Skip</Text>
           </Pressable>
           <Pressable
@@ -169,7 +165,7 @@ export default function KeepTradeCutScreen() {
               pressed && { opacity: 0.7 },
             ]}
           >
-            <Ionicons name="checkmark" size={16} color={colors.bg} />
+            <Ionicons name="checkmark" size={14} color={colors.textOnAccent} />
             <Text style={styles.btnPrimaryText}>Submit</Text>
           </Pressable>
         </View>
@@ -199,9 +195,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.s,
   },
   statText: {
-    color: colors.textSecondary,
-    fontSize: typography.size.xs,
-    fontWeight: typography.weight.bold,
+    color: colors.textPrimary,
+    fontSize: typography.size.md,
+    fontFamily: typography.family.bold,
   },
   scroll: {
     paddingHorizontal: spacing.xl,
@@ -210,30 +206,34 @@ const styles = StyleSheet.create({
   },
   instructions: {
     color: colors.textTertiary,
-    fontSize: typography.size.sm,
-    lineHeight: 20,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.regular,
+    lineHeight: typography.lineHeight.base,
   },
   card: {
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.lg,
+    borderRadius: radius.sm,
     padding: spacing.lg,
     gap: spacing.lg,
+    ...shadow.card,
   },
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   playerName: {
-    color: colors.textSecondary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.bold,
+    color: colors.textPrimary,
+    fontSize: typography.size.base,
+    fontFamily: typography.family.bold,
   },
   playerMeta: {
     color: colors.textTertiary,
-    fontSize: typography.size.xs,
-    marginTop: 2,
+    fontSize: typography.size.sm,
+    fontFamily: typography.family.regular,
+    marginTop: 1,
+    letterSpacing: 0.2,
   },
   valueCol: {
     alignItems: 'flex-end',
@@ -241,9 +241,9 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   value: {
-    color: colors.textPrimary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.bold,
+    color: colors.accent,
+    fontSize: typography.size.base,
+    fontFamily: typography.family.bold,
   },
   actionRow: {
     flexDirection: 'row',
@@ -252,16 +252,16 @@ const styles = StyleSheet.create({
   actionBtn: {
     flex: 1,
     paddingVertical: spacing.lg,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     backgroundColor: 'transparent',
     borderWidth: 1.5,
     borderColor: colors.border,
     alignItems: 'center',
   },
   actionText: {
-    fontSize: typography.size.sm,
-    fontWeight: typography.weight.heavy,
-    letterSpacing: 0.8,
+    fontSize: typography.size.md,
+    fontFamily: typography.family.heavy,
+    letterSpacing: 1,
   },
   bottomActions: {
     flexDirection: 'row',
@@ -274,8 +274,8 @@ const styles = StyleSheet.create({
     gap: spacing.base,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: spacing.lg,
-    borderRadius: radius.md,
+    paddingVertical: spacing.xl,
+    borderRadius: radius.sm,
   },
   btnGhost: {
     backgroundColor: colors.surface,
@@ -284,16 +284,16 @@ const styles = StyleSheet.create({
   },
   btnGhostText: {
     color: colors.textSecondary,
-    fontSize: typography.size.base,
-    fontWeight: typography.weight.semibold,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.semibold,
   },
   btnPrimary: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.accent,
   },
   btnPrimaryText: {
-    color: colors.bg,
-    fontSize: typography.size.base,
-    fontWeight: typography.weight.bold,
+    color: colors.textOnAccent,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.bold,
   },
   btnDisabled: {
     opacity: 0.4,

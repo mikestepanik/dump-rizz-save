@@ -11,7 +11,7 @@ type Props = TextInputProps & {
 export function SearchInput({ onClear, value, iconName = 'search', ...rest }: Props) {
   return (
     <View style={styles.wrap}>
-      <Ionicons name={iconName} size={18} color={colors.textTertiary} style={styles.icon} />
+      <Ionicons name={iconName} size={16} color={colors.textTertiary} style={styles.icon} />
       <TextInput
         {...rest}
         value={value}
@@ -22,7 +22,7 @@ export function SearchInput({ onClear, value, iconName = 'search', ...rest }: Pr
       />
       {!!value && onClear && (
         <Pressable hitSlop={10} onPress={onClear}>
-          <Ionicons name="close-circle" size={18} color={colors.textTertiary} />
+          <Ionicons name="close-circle" size={16} color={colors.textTertiary} />
         </Pressable>
       )}
     </View>
@@ -36,17 +36,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.base,
+    paddingVertical: spacing.lg,
   },
   icon: {
     marginRight: spacing.base,
   },
   input: {
     flex: 1,
-    color: colors.textSecondary,
-    fontSize: typography.size.base,
+    color: colors.textPrimary,
+    fontSize: typography.size.xl,
+    fontFamily: typography.family.regular,
     paddingVertical: 0,
   },
 });

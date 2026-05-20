@@ -52,28 +52,28 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   pct: {
-    color: colors.textSecondary,
-    fontSize: typography.size.md,
-    fontWeight: typography.weight.bold,
+    color: colors.textPrimary,
+    fontSize: typography.size.base,
+    fontFamily: typography.family.heavy,
     minWidth: 44,
   },
   verdict: {
     flex: 1,
     textAlign: 'center',
-    fontSize: typography.size.sm,
-    fontWeight: typography.weight.semibold,
+    fontSize: typography.size.lg,
+    fontFamily: typography.family.semibold,
   },
   track: {
     flexDirection: 'row',
-    height: 10,
+    height: 8,
     borderRadius: radius.pill,
     overflow: 'hidden',
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: colors.surfaceElevated,
   },
   fillLeft: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.accent,
   },
   fillRight: {
-    backgroundColor: colors.textInverse,
+    backgroundColor: colors.surfaceBrand,
   },
 });

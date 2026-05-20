@@ -35,13 +35,15 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.textPrimary,
-    fontSize: typography.size.xl,
-    fontWeight: typography.weight.heavy,
-    letterSpacing: 0.5,
+    fontSize: typography.size.h2,
+    fontFamily: typography.family.heavy,
+    letterSpacing: 0.3,
   },
   subtitle: {
     color: colors.textTertiary,
-    fontSize: typography.size.xs,
+    fontSize: typography.size.sm,
+    fontFamily: typography.family.regular,
     marginTop: 2,
+    letterSpacing: 0.2,
   },
 });

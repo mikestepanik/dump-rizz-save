@@ -32,32 +32,32 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.textTertiary,
-    fontSize: typography.size.sm,
-    fontWeight: typography.weight.semibold,
-    letterSpacing: 0.3,
+    fontSize: typography.size.md,
+    fontFamily: typography.family.bold,
+    letterSpacing: 0.5,
   },
   labelActive: {
-    color: colors.textPrimary,
+    color: colors.accent,
   },
   track: {
-    width: 36,
-    height: 20,
+    width: 32,
+    height: 18,
     borderRadius: radius.pill,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: colors.surfaceElevated,
     padding: 2,
     justifyContent: 'center',
   },
   trackOn: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.accent,
   },
   thumb: {
-    width: 16,
-    height: 16,
+    width: 14,
+    height: 14,
     borderRadius: radius.pill,
     backgroundColor: colors.textTertiary,
   },
   thumbOn: {
-    backgroundColor: colors.bg,
+    backgroundColor: colors.textInverse,
     alignSelf: 'flex-end',
   },
 });

@@ -7,7 +7,7 @@ type Props = {
   size?: number;
 };
 
-export function TrendArrow({ trend, size = typography.size.base }: Props) {
+export function TrendArrow({ trend, size = typography.size.md }: Props) {
   const symbol = trend === 'up' ? '▲' : trend === 'down' ? '▼' : '▬';
   const color =
     trend === 'up' ? colors.trendUp : trend === 'down' ? colors.trendDown : colors.trendFlat;
@@ -16,6 +16,6 @@ export function TrendArrow({ trend, size = typography.size.base }: Props) {
 
 const styles = StyleSheet.create({
   text: {
-    fontWeight: typography.weight.bold,
+    fontFamily: typography.family.bold,
   },
 });
