@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "KTC Dynasty",
+    "slug": "ktc-dynasty",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ktcdynasty",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ktcclone.dynasty"
+    },
+    "android": {
+      "package": "com.ktcclone.dynasty",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
